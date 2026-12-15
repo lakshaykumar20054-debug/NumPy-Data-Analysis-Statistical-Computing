@@ -1,19 +1,7 @@
-# Data Analysis & Statistical Computing Using NumPy
+# Statistical Computing with NumPy
 
-**Tool:** Python • NumPy
+**Dataset:** UCI Online Retail, https://archive.ics.uci.edu/dataset/352/online+retail (541,909 historical transaction rows, CC BY 4.0). Download Online Retail.xlsx into data/.
 
-## Overview
-A numerical analysis project demonstrating NumPy array operations and statistical computing.
+The script analyzes genuine quantity, unit-price and line-sales observations using NumPy arrays, masks, percentiles, descriptive statistics and correlation. The source has no product cost or profit field.
 
-## Dataset
-`numeric_sample.csv` contains 30 synthetic observations and fields: observation_id, sales, units, marketing_spend, customer_rating. No real personal data is included.
-
-## Run
-1. Install dependencies: `pip install pandas numpy matplotlib`.
-2. Keep `numeric_sample.csv` beside `analysis.py`.
-3. Run `python analysis.py`.
-4. Review the printed summaries and add evidence-based findings.
-
-Open [index.html](index.html) for the responsive HTML/CSS project preview.
-
-Author: Lakshay Kumar · https://github.com/lakshaykumar20054-debug
+Run project_artifacts/numpy_statistics.py after installing numpy, pandas and openpyxl. Download the UCI workbook first.
