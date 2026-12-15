@@ -1,7 +1,21 @@
-# Statistical Computing with NumPy
+# NumPy Statistical Analysis — UCI Online Retail
 
-**Dataset:** UCI Online Retail, https://archive.ics.uci.edu/dataset/352/online+retail (541,909 historical transaction rows, CC BY 4.0). Download Online Retail.xlsx into data/.
+## Data provenance
+- Source: UCI Machine Learning Repository, Online Retail
+- URL: https://archive.ics.uci.edu/dataset/352/online+retail
+- DOI: https://doi.org/10.24432/C5BW33
+- License: CC BY 4.0; retain attribution.
+- Original source contains 541,909 transaction rows.
 
-The script analyzes genuine quantity, unit-price and line-sales observations using NumPy arrays, masks, percentiles, descriptive statistics and correlation. The source has no product cost or profit field.
+## Analysis
+Downloads the original workbook, filters valid positive-quantity/positive-price non-cancelled sales lines, then aggregates actual observations by month and country. NumPy calculates descriptive statistics, percentiles, exploratory z-score flags and a correlation matrix.
 
-Run project_artifacts/numpy_statistics.py after installing numpy, pandas and openpyxl. Download the UCI workbook first.
+Revenue = Quantity × UnitPrice. The source has no cost field, so profit is not calculated. Z-score flags are exploratory indicators, not proof of data errors.
+
+## Run
+```bash
+python -m pip install -r requirements.txt
+python prepare_data.py
+python analysis.py
+```
+Outputs are written to `outputs/`.
