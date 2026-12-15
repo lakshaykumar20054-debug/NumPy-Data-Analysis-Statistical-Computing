@@ -1,24 +1,30 @@
-"""Data Analysis & Statistical Computing Using NumPy — run with: python analysis.py"""
+"""NumPy statistics on real UCI Online Retail month-country aggregates."""
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
-# Install: pip install numpy pandas matplotlib
-df = pd.read_csv("numeric_sample.csv")
-print("Dataset shape:", df.shape)
-print("Missing values:\n", df.isna().sum())
-print("Duplicate rows:", df.duplicated().sum())
-
-numeric = df.select_dtypes(include=np.number).to_numpy(dtype=float)
-print("\nArray shape:", numeric.shape)
-print("Column means:", np.mean(numeric, axis=0).round(2))
-print("Column medians:", np.median(numeric, axis=0).round(2))
-print("Column standard deviations:", np.std(numeric, axis=0).round(2))
-print("Column minimums:", np.min(numeric, axis=0))
-print("Column maximums:", np.max(numeric, axis=0))
-
-# Min-max normalization (constant columns are protected from division by zero)
-mins, maxs = np.min(numeric, axis=0), np.max(numeric, axis=0)
-normalized = np.divide(numeric-mins, maxs-mins, out=np.zeros_like(numeric), where=(maxs-mins)!=0)
-print("\nNormalized sample:\n", normalized[:5].round(3))
-if numeric.shape[1] > 1:
-    print("\nCorrelation matrix:\n", np.corrcoef(numeric, rowvar=False).round(3))
+ROOT = Path(__file__).resolve().parent
+source = ROOT / "data" / "numeric_sample.csv"
+out = ROOT / "outputs"
+out.mkdir(exist_ok=True)
+if not source.exists():
+    raise FileNotFoundError("Run python prepare_data.py first.")
+df = pd.read_csv(source)
+metrics = ["Revenue", "Units_Sold", "Unique_Invoices", "Unique_Products"]
+arr = df[metrics].to_numpy(dtype=np.float64)
+print("Rows and columns:", df.shape)
+print("Missing metric values:", int(df[metrics].isna().sum().sum()))
+print("Duplicate rows:", int(df.duplicated().sum()))
+means, medians = np.mean(arr, axis=0), np.median(arr, axis=0)
+stds = np.std(arr, axis=0)
+summary = pd.DataFrame({
+    "metric": metrics, "mean": means, "median": medians, "std_dev": stds,
+    "min": np.min(arr, axis=0), "p90": np.percentile(arr, 90, axis=0),
+    "max": np.max(arr, axis=0),
+    "zscore_abs_gt_3_count": (np.abs(np.divide(arr-means, stds,
+        out=np.zeros_like(arr), where=stds != 0)) > 3).sum(axis=0)
+})
+summary.to_csv(out / "numpy_summary.csv", index=False)
+pd.DataFrame(np.corrcoef(arr, rowvar=False), index=metrics, columns=metrics).to_csv(out / "correlation_matrix.csv")
+print(summary.to_string(index=False))
+print("Saved outputs/numpy_summary.csv and outputs/correlation_matrix.csv")
